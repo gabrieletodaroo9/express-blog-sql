@@ -1,5 +1,11 @@
+const connection = require('../database/connection.js');
+
 const index = (req, res) => {
-    res.send("ciao index")
+    const sql = 'SELECT * FROM posts'
+    connection.query(sql, (err, results) => {
+        if (err) return res.status(500).json({ error: 'Database query failed' });
+        res.json(results);
+    })
 }
 
 const show = (req, res) => {
