@@ -4,7 +4,7 @@ const index = (req, res) => {
     const sql = 'SELECT * FROM posts'
     connection.query(sql, (err, results) => {
         if (err) return res.status(500).json({ error: 'Database query failed' });
-        res.json(results);
+        res.json(results)
     })
 }
 
@@ -29,7 +29,14 @@ const modify = (req, res) => {
 }
 
 const destroy = (req, res) => {
-    res.send("ciao destroy")
+    const id = req.params.id
+    const sql = 'DELETE FROM posts WHERE id = ?'
+
+    connection.query(sql, [id], (err) => {
+        if (err) return res.status(500).json({ error: 'Failed to delete pizza' });
+        res.sendStatus(204)
+    })
 }
+
 
 module.exports = { index, show, store, upgrade, modify, destroy }
